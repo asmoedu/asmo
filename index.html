@@ -1,75 +1,2187 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>أسمو | قريبًا</title>
+  <title>أسمو | اللغة العربية</title>
+  <link id="siteFavicon" rel="icon">
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* ==================== Base ==================== */
+    :root {
+      --asmo-primary: #602048;
+      --asmo-secondary: #9B3F78;
+      --asmo-growth: #88C0A8;
+      --asmo-muted-accent: #A87592;
+      --asmo-soft-accent: #C89DB5;
+      --asmo-soft-green: #B4D3C5;
+      --asmo-background: #F6F3EF;
+      --asmo-surface: #FFFFFF;
+      --asmo-surface-soft: #FBF8F7;
+      --asmo-text: #292329;
+      --asmo-text-secondary: #6F6870;
+      --asmo-border: #E5DEDF;
+      --asmo-border-strong: #D7CCCF;
+      --asmo-success: #2F684F;
+      --asmo-success-bg: #EFF8F4;
+      --asmo-error: #8F3340;
+      --asmo-error-bg: #FCEFF0;
+      --asmo-warning: #7A5C1E;
+      --asmo-warning-bg: #FFF7E8;
+
+      /* Aliases تحفظ بنية الواجهة الحالية وتربطها بمصدر الهوية الواحد. */
+      --brand-dark: var(--asmo-primary);
+      --brand-primary: var(--asmo-secondary);
+      --surface: var(--asmo-surface);
+      --surface-secondary: var(--asmo-surface-soft);
+      --text-primary: var(--asmo-text);
+      --text-secondary: var(--asmo-text-secondary);
+      --primary-dark: var(--asmo-primary);
+      --primary: var(--asmo-secondary);
+      --plum-deep: #4B1837;
+      --plum-medium: #7A315F;
+      --berry: #9B3F78;
+      --mint: var(--asmo-growth);
+      --rose: var(--asmo-muted-accent);
+      --rose-light: var(--asmo-soft-accent);
+      --mint-light: var(--asmo-soft-green);
+      --gold-light: #D1C89B;
+      --gold: #C8BE82;
+      --background: var(--asmo-background);
+      --card: var(--asmo-surface);
+      --text: var(--text-primary);
+      --muted: var(--text-secondary);
+      --border: var(--asmo-border);
+      --selected-bg: #FAF3F8;
+      --success: var(--asmo-success);
+      --success-bg: var(--asmo-success-bg);
+      --error: var(--asmo-error);
+      --error-bg: var(--asmo-error-bg);
+      --warning: var(--asmo-warning);
+      --warning-bg: var(--asmo-warning-bg);
+      --shadow: 0 1px 2px rgba(96, 32, 72, 0.035);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
+      margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #F6F3EF;
-      color: #292329;
-      font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
       direction: rtl;
-      padding: 20px;
+      text-align: right;
+      overflow-x: hidden;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: clamp(15px, 0.35vw + 14px, 17px);
+      line-height: 1.85;
     }
-    .card {
-      text-align: center;
-      padding: 40px 30px;
-      max-width: 480px;
+
+    button, select, input { font: inherit; }
+    h1, h2, h3, .section-heading, .selection-summary-title, .result-message {
+      font-family: "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
     }
-    .logo-steps {
-      display: flex;
-      align-items: flex-end;
+    button { min-height: 44px; }
+    button, label, select { -webkit-tap-highlight-color: transparent; }
+
+    button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid rgba(155, 63, 120, 0.28);
+      outline-offset: 3px;
+    }
+
+    .hidden { display: none !important; }
+    .ltr { direction: ltr; unicode-bidi: isolate; }
+
+    /* ==================== Layout ==================== */
+    .app-shell {
+      width: min(100% - 32px, 1000px);
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .screen { animation: reveal 180ms ease-out; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
+
+    .panel {
+      padding: 24px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    /* ==================== Header ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      min-height: 68px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.97);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner { width: min(100% - 32px, 1000px); min-height: 68px; margin: 0 auto; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 2px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-secondary);
+      color: var(--primary-dark);
+      font-size: 13px;
+    }
+
+    .header-layout { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand-area { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; text-align: right; }
+    .brand-logo-box { display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 12px; background: transparent; }
+    .brand-logo { display: block; width: 100%; height: 100%; padding: 4px; object-fit: contain; }
+    .brand-logo-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: var(--primary-dark); font-size: 23px; font-weight: 800; }
+    .brand-copy { min-width: 0; }
+    .header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+    .header-tools { display: flex; align-items: center; gap: 8px; }
+
+    .font-size-button {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 32px;
-      direction: ltr;
-    }
-    .logo-steps span {
-      display: block;
-      width: 32px;
-      border-radius: 6px 6px 2px 2px;
-      background: #602048;
-    }
-    .logo-steps span:nth-child(1) { height: 32px; opacity: 0.35; }
-    .logo-steps span:nth-child(2) { height: 52px; opacity: 0.55; }
-    .logo-steps span:nth-child(3) { height: 72px; opacity: 0.80; }
-    .logo-steps span:nth-child(4) { height: 92px; background: #88C0A8; }
-    h1 {
-      color: #602048;
-      font-size: clamp(32px, 6vw, 44px);
-      margin-bottom: 12px;
+      gap: 7px;
+      min-height: 36px;
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--primary-dark);
+      cursor: pointer;
+      font-size: 13px;
       font-weight: 700;
     }
-    .tagline {
-      color: #6F6870;
-      font-size: clamp(16px, 3vw, 20px);
-      margin-bottom: 24px;
-      line-height: 1.7;
+
+    .font-size-icon { direction: ltr; font-size: 16px; }
+
+    .site-header h1 { margin: 0; font-size: 18px; line-height: 1.45; }
+    .brand-subtitle { color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 44px 4px 30px; }
+    .hero-copy { max-width: 710px; }
+    .hero::before { content: ""; position: absolute; z-index: -1; top: -80px; inset-inline-start: 8%; width: 260px; height: 180px; border-radius: 50%; background: rgba(155,63,120,.07); filter: blur(34px); }
+    .hero-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--selected-bg); color: var(--primary); font-size: 13px; font-weight: 700; }
+    .hero h2 { margin: 8px 0 5px; color: var(--primary-dark); font-size: clamp(32px, 4vw, 40px); line-height: 1.55; }
+    .hero p { max-width: 660px; margin: 0; color: var(--muted); font-size: clamp(14px, 1.7vw, 16px); }
+    .asmo-steps { display: flex; direction: ltr; align-items: flex-end; gap: 5px; }
+    .asmo-steps span { display: block; width: 23px; border-radius: 5px 5px 2px 2px; background: var(--primary-dark); }
+    .asmo-steps span:nth-child(1) { height: 23px; opacity: .22; }
+    .asmo-steps span:nth-child(2) { height: 39px; opacity: .38; }
+    .asmo-steps span:nth-child(3) { height: 55px; opacity: .62; }
+    .asmo-steps span:nth-child(4) { height: 71px; background: var(--mint); }
+    .hero-steps { flex: 0 0 auto; padding: 8px 6px; opacity: .8; }
+    .hero-cta { width: min(100%, 210px); margin-top: 18px; }
+    .asmo-step-pattern { position: relative; overflow: hidden; isolation: isolate; }
+    .asmo-step-pattern::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset-inline-end: 28px;
+      bottom: 24px;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--asmo-primary);
+      opacity: .045;
+      box-shadow: 22px -22px 0 var(--asmo-primary), 44px -44px 0 var(--asmo-primary), 66px -66px 0 var(--asmo-growth);
+      pointer-events: none;
     }
-    .soon {
-      display: inline-block;
-      padding: 8px 20px;
-      background: #602048;
-      color: #fff;
-      border-radius: 999px;
+    .asmo-step-pattern > * { position: relative; z-index: 1; }
+    body.focus-mode .site-header { min-height: 58px; }
+    body.focus-mode .header-inner { min-height: 58px; }
+    body.focus-mode .badge, body.focus-mode .brand-subtitle, body.focus-mode .site-footer { display: none; }
+
+    /* ==================== Steps ==================== */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+      background: linear-gradient(var(--border), var(--border)) center / calc(100% - 150px) 1px no-repeat;
+    }
+
+    .step-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 6px;
+      border: 0;
+      border-radius: 0;
+      background: var(--background);
+      color: var(--muted);
       font-size: 14px;
+    }
+
+    .step-marker span {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--background);
+      font-weight: 700;
+    }
+
+    .step-marker.active { color: var(--primary-dark); }
+    .step-marker.active span { background: var(--primary); color: #fff; }
+    .step-marker.done span { background: var(--mint); color: #173E30; }
+    #stepMarker1 span { height: 18px; }
+    #stepMarker2 span { height: 21px; }
+    #stepMarker3 span { height: 24px; }
+    #stepMarker4 span { height: 27px; }
+    .compact-stepper { display: none; padding: 11px 13px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .compact-step-label { margin-bottom: 6px; color: var(--primary-dark); font-size: 13px; font-weight: 700; }
+    .compact-step-track { height: 5px; overflow: hidden; border-radius: 999px; background: #EFE8EC; }
+    .compact-step-fill { height: 100%; width: 25%; border-radius: inherit; background: var(--primary-dark); transition: width 160ms ease; }
+
+    .section-heading { margin: 0 0 4px; font-size: clamp(19px, 2.5vw, 23px); line-height: 1.55; color: var(--primary-dark); }
+    .section-note { margin: 0 0 16px; color: var(--muted); font-size: clamp(13px, 1.6vw, 15px); line-height: 1.75; }
+
+    /* ==================== Cards and selection ==================== */
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+
+    .selection-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 60px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      text-align: right;
+      transition: border-color 150ms, background 150ms, transform 150ms;
+    }
+
+    .selection-card.selected { border-color: var(--primary); background: var(--selected-bg); }
+    .selection-card.selected::after {
+      content: "✓";
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      margin-inline-start: auto;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .selection-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .selection-copy { display: grid; gap: 1px; }
+    .selection-title { font-weight: 700; }
+    .selection-subtitle { color: var(--muted); font-size: 13px; }
+    .unit-block + .unit-block { margin-top: 24px; }
+    .unit-title { margin: 0 0 10px; color: var(--primary-dark); font-size: 18px; }
+    .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+    .lesson-card { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+    .lesson-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .lesson-type { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #F4E8F0; color: var(--primary); font-size: 13px; font-weight: 700; }
+    .lesson-type.grammar { background: #EFF8F4; color: #3E765C; }
+    .lesson-type.writing { background: #FBF7E8; color: #856625; }
+    .lesson-parts-count { color: var(--muted); font-size: 13px; }
+    .lesson-name { margin: 7px 0 14px; font-size: clamp(17px, 2vw, 20px); line-height: 1.65; font-weight: 700; }
+
+    .parts-dropdown-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 13px;
+      border: 1px solid var(--primary-dark);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--primary-dark);
+      cursor: pointer;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .parts-dropdown-button.open { background: var(--primary-dark); color: #fff; }
+    .parts-dropdown-icon { font-size: 15px; transition: transform 170ms ease; }
+    .parts-dropdown-button.open .parts-dropdown-icon { transform: rotate(180deg); }
+
+    .lesson-options {
+      display: grid;
+      gap: 8px;
+      max-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 240ms ease, opacity 170ms ease, margin-top 170ms ease;
+    }
+
+    .lesson-options.open {
+      max-height: 1200px;
+      margin-top: 10px;
+      opacity: 1;
+    }
+
+    .lesson-option {
+      position: relative;
+      display: block;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    .lesson-option.selected { border-color: var(--primary); background: var(--selected-bg); }
+    .lesson-option.disabled { opacity: .78; cursor: not-allowed; }
+    .lesson-option input { margin-inline-end: 8px; accent-color: var(--primary); }
+    .whole-option { background: #FCF9FB; font-weight: 700; }
+    .part-name { font-weight: 600; }
+    .part-preview { margin: 4px 28px 0 0; color: var(--muted); font-size: clamp(13px, 1.5vw, 14px); line-height: 1.85; }
+    .part-preview { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .whole-option-copy { display: inline-grid; gap: 0; vertical-align: top; }
+    .whole-option-note { color: var(--muted); font-size: 12px; font-weight: 400; }
+
+    .count-select { width: min(100%, 320px); min-height: 48px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; color: var(--text); }
+    .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    .count-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .count-chip { min-width: 52px; min-height: 44px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); cursor: pointer; }
+    .count-chip.selected { border-color: var(--primary-dark); background: var(--primary-dark); color: #fff; font-weight: 800; }
+    .selection-summary { padding: 14px 16px; margin-bottom: 14px; border: 1px solid var(--border); border-inline-start: 4px solid var(--mint); border-radius: 13px; background: #EEF7F3; }
+    .selection-summary-title { margin-bottom: 3px; color: var(--primary-dark); font-weight: 800; }
+    .selection-summary-line { color: var(--muted); font-size: 14px; }
+    .clear-selection-button { min-height: 38px; padding: 3px 0; border: 0; background: transparent; color: var(--primary-dark); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    #startButton { width: min(100%, 270px); }
+    .button-spinner { display: inline-block; width: 18px; height: 18px; margin-inline-end: 8px; vertical-align: -4px; border: 2px solid rgba(255,255,255,.42); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+
+    /* ==================== Quiz ==================== */
+    .quiz-topline { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--muted); font-size: 14px; }
+    .quiz-context { margin-bottom: 2px; color: var(--primary); font-size: 13px; font-weight: 700; }
+    .quiz-progress-label { font-weight: 700; color: var(--primary-dark); }
+    .progress-track { height: 7px; margin: 10px 0 16px; overflow: hidden; border-radius: 999px; background: #EFE8EC; }
+    .progress-fill { position: relative; width: 0; height: 100%; border-radius: inherit; background: var(--primary); transition: width 180ms ease; }
+    .progress-fill::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 8px; background: var(--mint); }
+
+    .question-nav { display: flex; gap: 7px; padding: 2px 0 10px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: thin; }
+    .question-dot { flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--muted); cursor: pointer; }
+    .question-dot.answered { border-color: var(--mint); background: #E9F5F0; color: #275D48; }
+    .question-dot.current { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .navigator-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: -5px 0 12px; color: var(--muted); font-size: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 12px; height: 12px; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+    .legend-swatch.current { border-color: var(--primary); background: var(--primary); }
+    .legend-swatch.answered { border-color: var(--mint); background: #E9F5F0; }
+
+    .question-text { margin: 8px 0 20px; font-size: clamp(19px, 2.7vw, 24px); line-height: 1.9; letter-spacing: .01em; font-weight: 600; white-space: pre-wrap; }
+    #quizScreen { width: min(100%, 820px); margin-inline: auto; scroll-margin-top: 76px; }
+    .quiz-options { display: grid; gap: 11px; }
+
+    .quiz-option {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 56px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 150ms, background 150ms;
+    }
+
+    .quiz-option.selected { border-color: var(--primary); background: var(--selected-bg); }
+    .quiz-option.selected::after { content: "✓"; display: grid; flex: 0 0 23px; place-items: center; width: 23px; height: 23px; margin-inline-start: auto; border-radius: 50%; background: var(--primary-dark); color: #fff; font-size: 13px; font-weight: 800; }
+    .quiz-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .quiz-option:focus-within { outline: 3px solid rgba(155,63,120,.25); outline-offset: 2px; }
+    .option-key { display: grid; flex: 0 0 30px; place-items: center; width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-secondary); color: var(--primary-dark); font-weight: 800; }
+    .quiz-option.selected .option-key { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .answer-counter { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+    .quiz-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+
+    /* ==================== Buttons ==================== */
+    .button {
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 16px;
       font-weight: 600;
+      transition: background 150ms, border-color 150ms, opacity 150ms;
+    }
+
+    .button-primary { background: var(--primary-dark); color: #fff; }
+    .button.finish-action { background: var(--plum-deep); box-shadow: 0 4px 12px rgba(75,24,55,.16); }
+    .button-secondary { border-color: #D8CDD5; background: #fff; color: var(--primary-dark); }
+    .button-mint { border-color: var(--mint); background: #EDF7F2; color: #285A46; }
+    .button-tertiary { border-color: transparent; background: #F4EFF2; color: var(--primary-dark); }
+    .button-text { min-height: 42px; border-color: transparent; background: transparent; color: var(--primary-dark); text-decoration: underline; text-underline-offset: 4px; }
+    .button:disabled { opacity: .5; cursor: not-allowed; }
+    .button-wide { width: 100%; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .button-row .button { flex: 1 1 190px; }
+
+    /* ==================== Modal ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(38, 35, 38, .56);
+    }
+
+    .modal-box { width: min(100%, 450px); padding: 24px; border-radius: 18px; background: #fff; box-shadow: 0 20px 55px rgba(38,35,38,.24); }
+    .modal-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--warning-bg); color: var(--warning); font-weight: 800; }
+    .modal-title { margin: 12px 0 4px; font-size: 21px; color: var(--primary-dark); }
+    .modal-text { margin: 0 0 18px; color: var(--muted); }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .button { flex: 1; }
+
+    /* ==================== Results ==================== */
+    .result-header { text-align: center; }
+    .result-header h2 { margin: 0; color: var(--primary-dark); }
+    .score-ring {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 154px;
+      height: 154px;
+      margin: 18px auto;
+      border: 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) calc(var(--score-percent, 0) * 1%), #ECE5E9 0);
+      box-shadow: 0 8px 24px rgba(96,32,72,.08);
+    }
+    .score-ring::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: #fff; }
+    .score-ring > div { position: relative; z-index: 1; }
+    .percentage { font-size: 38px; font-weight: 800; color: var(--primary-dark); direction: ltr; }
+    .score-fraction { color: var(--muted); direction: ltr; }
+    .result-grade { margin: -6px 0 10px; color: var(--primary-dark); font-size: 16px; font-weight: 800; direction: ltr; }
+    .result-message { margin: 0 0 18px; font-size: 18px; font-weight: 700; }
+    .result-level { display: grid; justify-items: center; gap: 7px; margin: -4px 0 18px; }
+    .result-level-steps { display: flex; direction: ltr; align-items: flex-end; gap: 5px; height: 32px; }
+    .result-level-steps span { width: 18px; border-radius: 4px 4px 1px 1px; background: #E5DDE2; transition: background 180ms ease; }
+    .result-level-steps span:nth-child(1) { height: 10px; }
+    .result-level-steps span:nth-child(2) { height: 17px; }
+    .result-level-steps span:nth-child(3) { height: 24px; }
+    .result-level-steps span:nth-child(4) { height: 31px; }
+    .result-level-steps span.filled { background: var(--primary-dark); }
+    .result-level-steps span.filled:last-of-type { background: var(--mint); }
+    .result-level-text { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .result-celebration { height: 0; opacity: 0; pointer-events: none; }
+    .result-celebration.show { height: 22px; opacity: 1; animation: sparkleFade .85s ease both; }
+    .sparkle { display: inline-block; margin: 0 5px; color: var(--gold); font-size: 15px; }
+    @keyframes sparkleFade { 0% { opacity: 0; transform: scale(.75); } 45% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .summary-card { padding: 13px 8px; border-radius: 12px; text-align: center; }
+    .summary-card strong { display: block; font-size: 22px; }
+    .summary-success { background: var(--success-bg); color: var(--success); }
+    .summary-error { background: var(--error-bg); color: var(--error); }
+    .summary-neutral { background: var(--warning-bg); color: var(--warning); }
+
+    /* ==================== Review ==================== */
+    .review-list { display: grid; gap: 14px; margin-top: 18px; }
+    .review-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .review-filter { flex: 0 0 auto; min-height: 40px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--muted); cursor: pointer; }
+    .review-filter.active { border-color: var(--primary-dark); background: var(--primary-dark); color: #fff; }
+    .review-card { padding: 18px; border: 1px solid var(--border); border-radius: 15px; background: #fff; }
+    .review-card.correct { border-inline-start: 5px solid var(--success); }
+    .review-card.wrong { border-inline-start: 5px solid var(--error); }
+    .review-card.unanswered { border-inline-start: 5px solid var(--gold); }
+    .review-number { color: var(--primary-dark); font-weight: 800; }
+    .review-question { margin: 7px 0 13px; font-weight: 700; white-space: pre-wrap; }
+    .review-options { display: grid; gap: 7px; }
+    .review-option { padding: 8px 11px; border: 1px solid var(--border); border-radius: 10px; }
+    .review-option.correct-answer { border-color: var(--success); background: var(--success-bg); }
+    .review-option.wrong-answer { border-color: var(--error); background: var(--error-bg); }
+    .review-meta { margin-top: 11px; color: var(--muted); font-size: 14px; }
+    .explanation { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; padding: 12px 14px; border: 1px solid #ECDCE6; border-radius: 11px; background: #FBF5F9; white-space: pre-wrap; }
+    .explanation-header { display: flex; align-items: center; gap: 8px; color: var(--primary-dark); font-weight: 800; }
+    .explanation-icon { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 800; flex: 0 0 22px; }
+    .explanation-body { color: var(--text); line-height: 1.85; }
+
+    /* ==================== Review accordion (for long reviews) ==================== */
+    .review-list.compact .review-card { padding: 0; overflow: hidden; }
+    .review-list.compact .review-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 18px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: right;
+      cursor: pointer;
+      font: inherit;
+    }
+    .review-list.compact .review-toggle .review-toggle-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: var(--primary-dark); font-weight: 800; }
+    .review-list.compact .review-toggle .review-toggle-status { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .review-list.compact .review-card.correct .review-toggle-status { background: var(--success-bg); color: var(--success); }
+    .review-list.compact .review-card.wrong .review-toggle-status { background: var(--error-bg); color: var(--error); }
+    .review-list.compact .review-card.unanswered .review-toggle-status { background: var(--warning-bg); color: var(--warning); }
+    .review-list.compact .review-toggle-chevron { flex: 0 0 auto; color: var(--muted); font-size: 14px; transition: transform 170ms ease; }
+    .review-list.compact .review-card.open .review-toggle-chevron { transform: rotate(180deg); }
+    .review-list.compact .review-body { padding: 0 18px 16px; }
+    .review-list.compact .review-card:not(.open) .review-body { display: none; }
+    .review-list.compact .review-card .review-number { display: none; }
+    .review-list.compact .review-card .review-question { margin-top: 0; }
+
+    /* ==================== Perfect score banner ==================== */
+    .perfect-banner { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 18px; padding: 12px 18px; border: 1px solid var(--mint); border-radius: 14px; background: var(--mint-light); color: #16442F; font-weight: 800; }
+    .perfect-banner-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mint); color: #0F3423; font-size: 15px; }
+
+    /* ==================== Loading and errors ==================== */
+    .state-card { padding: 34px 20px; border: 1px solid var(--border); border-radius: 18px; background: #fff; text-align: center; box-shadow: var(--shadow); }
+    .step-loader { display: flex; direction: ltr; align-items: flex-end; justify-content: center; gap: 4px; height: 36px; margin: 0 auto 12px; }
+    .step-loader span { width: 9px; border-radius: 3px 3px 1px 1px; background: var(--primary-dark); animation: stepPulse 1s ease-in-out infinite; }
+    .step-loader span:nth-child(1) { height: 10px; }
+    .step-loader span:nth-child(2) { height: 17px; animation-delay: .12s; }
+    .step-loader span:nth-child(3) { height: 24px; animation-delay: .24s; }
+    .step-loader span:nth-child(4) { height: 32px; background: var(--mint); animation-delay: .36s; }
+    @keyframes stepPulse { 0%, 100% { opacity: .35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-card { border-color: #EDC8CC; background: var(--error-bg); color: #7B353B; }
+    .error-card .button { margin-top: 12px; }
+
+    /* ==================== Footer ==================== */
+    .site-footer { width: min(100% - 32px, 1000px); margin: 18px auto 0; padding: 20px 0 30px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+    .footer-layout { display: flex; justify-content: space-between; gap: 22px; }
+    .footer-brand { color: var(--primary-dark); font-size: 13px; font-weight: 800; }
+    .footer-note { max-width: 620px; }
+
+    @media (hover: hover) {
+      .font-size-button:hover { border-color: var(--primary); background: var(--selected-bg); }
+      .selection-card:hover { border-color: var(--rose-light); background: #FFFCFE; transform: translateY(-1px); }
+      .parts-dropdown-button:hover { background: var(--selected-bg); }
+      .lesson-option:hover { border-color: var(--rose-light); }
+      .count-chip:hover { border-color: var(--rose-light); background: var(--surface-secondary); }
+      .quiz-option:hover { border-color: var(--rose-light); background: #FFFCFE; }
+      .button-primary:hover:not(:disabled) { background: var(--plum-deep); }
+      .button-secondary:hover:not(:disabled) { border-color: var(--primary); background: var(--selected-bg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    /* منع خروج النصوص الطويلة والحفاظ على سهولة القراءة في جميع الشاشات */
+    .question-text,
+    .quiz-option span,
+    .part-name,
+    .part-preview,
+    .review-question,
+    .review-option,
+    .explanation {
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    .quiz-option span,
+    .review-option {
+      font-size: clamp(14px, 1.2vw + 10px, 17px);
+      line-height: 1.85;
+    }
+
+    /* ==================== Font size control ==================== */
+    body.font-large { font-size: 18px; }
+    body.font-xlarge { font-size: 20px; }
+
+    body.font-large .site-header h1,
+    body.font-xlarge .site-header h1 { font-size: 1.1em; }
+
+    body.font-large .site-header p,
+    body.font-xlarge .site-header p { font-size: .95em; }
+
+    body.font-large .section-heading,
+    body.font-xlarge .section-heading { font-size: 1.35em; }
+
+    body.font-large .hero h2,
+    body.font-xlarge .hero h2 { font-size: 1.8em; }
+
+    body.font-large .section-note,
+    body.font-xlarge .section-note,
+    body.font-large .part-preview,
+    body.font-xlarge .part-preview,
+    body.font-large .review-meta,
+    body.font-xlarge .review-meta { font-size: .88em; }
+
+    body.font-large .lesson-name,
+    body.font-xlarge .lesson-name { font-size: 1.18em; }
+
+    body.font-large .question-text,
+    body.font-xlarge .question-text { font-size: 1.42em; }
+
+    body.font-large .quiz-option span,
+    body.font-xlarge .quiz-option span,
+    body.font-large .review-option,
+    body.font-xlarge .review-option { font-size: 1em; }
+
+    body.font-large .button,
+    body.font-xlarge .button,
+    body.font-large .selection-card,
+    body.font-xlarge .selection-card,
+    body.font-large .lesson-option,
+    body.font-xlarge .lesson-option,
+    body.font-large .parts-dropdown-button,
+    body.font-xlarge .parts-dropdown-button,
+    body.font-large .count-select,
+    body.font-xlarge .count-select { font-size: 1em; }
+
+    body.font-large .result-message,
+    body.font-xlarge .result-message { font-size: 1.12em; }
+
+    body.font-large .modal-title,
+    body.font-xlarge .modal-title { font-size: 1.28em; }
+
+    /* ==================== Responsive ==================== */
+
+    /* كمبيوتر وشاشات كبيرة */
+    @media (min-width: 1025px) {
+      .app-shell { width: min(100% - 48px, 1000px); }
+      .panel { padding: 28px 30px; }
+      .quiz-option { padding: 16px 18px; }
+      .review-card { padding: 20px 22px; }
+    }
+
+    /* تابلت وآيباد */
+    @media (min-width: 601px) and (max-width: 1024px) {
+      .app-shell { width: min(100% - 36px, 920px); padding: 22px 0 40px; }
+      .header-inner { width: calc(100% - 36px); }
+      .brand-logo-box { flex-basis: 44px; width: 44px; height: 44px; }
+      .panel { padding: 22px; }
+      .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .question-text { font-size: clamp(21px, 2.8vw, 25px); }
+      .quiz-option { min-height: 62px; padding: 15px 16px; }
+      .button { min-height: 50px; }
+      .modal-box { max-width: 520px; padding: 28px; }
+    }
+
+    /* الهواتف */
+    @media (max-width: 600px) {
+      body { font-size: clamp(14px, 3.8vw, 16px); line-height: 1.8; }
+      .app-shell { width: calc(100% - 20px); padding: 10px 0 30px; }
+      .site-header, .header-inner { min-height: 62px; }
+      .header-inner { width: calc(100% - 20px); }
+      .header-layout { gap: 10px; }
+      .brand-area { gap: 10px; }
+      .brand-logo-box { flex-basis: 38px; width: 38px; height: 38px; border-radius: 10px; }
+      .brand-logo-fallback { font-size: 18px; }
+      .site-header h1 { font-size: 16px; }
+      .brand-subtitle { font-size: 11px; }
+      .header-actions .badge { display: none; }
+      .font-size-button { min-height: 38px; padding: 5px 9px; }
+      .font-size-button-label { display: none; }
+      .site-header h1 { font-size: clamp(16px, 4.8vw, 19px); }
+      .site-header p { font-size: clamp(13px, 3.8vw, 15px); line-height: 1.7; }
+      .hero { gap: 10px; padding: 26px 2px 20px; }
+      .hero-copy { max-width: calc(100% - 62px); }
+      .hero h2 { font-size: clamp(22px, 7vw, 29px); }
+      .hero-steps { transform: scale(.68); transform-origin: center left; margin-inline-start: -15px; }
+      .panel { padding: 15px; margin-bottom: 12px; border-radius: 14px; }
+      .section-heading { font-size: clamp(18px, 5.3vw, 21px); }
+      .lesson-card { padding: 13px; }
+      .lesson-name { font-size: clamp(16px, 4.8vw, 19px); }
+      .parts-dropdown-button { padding: 9px 11px; font-size: clamp(14px, 4vw, 16px); }
+      .stepper { gap: 5px; margin-bottom: 12px; }
+      .stepper { display: none; }
+      .compact-stepper { display: block; }
+      .step-marker { display: grid; gap: 1px; min-width: 0; min-height: 48px; padding: 4px 2px; font-size: clamp(10px, 2.8vw, 12px); text-align: center; }
+      .step-marker span { width: 22px; height: 22px; margin: auto; }
+      .choice-grid, .lesson-grid, .summary-grid { grid-template-columns: 1fr; }
+      .selection-card { min-height: 54px; padding: 11px 12px; }
+      .question-text { margin-bottom: 16px; font-size: clamp(18px, 5.4vw, 22px); line-height: 1.85; }
+      .quiz-topline { align-items: flex-start; font-size: clamp(12px, 3.5vw, 14px); }
+      .question-nav { gap: 6px; }
+      .question-dot { flex-basis: 44px; width: 44px; height: 44px; min-height: 44px; }
+      .quiz-option { min-height: 54px; padding: 12px; gap: 9px; }
+      .quiz-option span, .review-option { font-size: clamp(14px, 4vw, 16px); }
+      .quiz-actions { gap: 8px; }
+      #startPanel { position: sticky; z-index: 20; bottom: max(8px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(138px, 42%); align-items: center; gap: 8px; padding: 9px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); }
+      #startPanel .selection-summary { padding: 4px 6px; margin: 0; border: 0; background: transparent; }
+      #startPanel .selection-summary-title, #startPanel #selectionSummaryLine { display: none; }
+      #startPanel .selection-summary-line { font-size: 12px; line-height: 1.5; }
+      #startPanel .clear-selection-button { min-height: 30px; font-size: 12px; }
+      #startButton { width: 100%; }
+      .quiz-actions { position: sticky; z-index: 18; bottom: 6px; padding: 8px; border: 1px solid var(--border); border-radius: 13px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); }
+      .button { min-height: 48px; padding: 10px 12px; font-size: clamp(14px, 4vw, 16px); }
+      .modal-overlay { padding: 10px; }
+      .modal-box { max-height: calc(100vh - 20px); padding: 18px; overflow-y: auto; border-radius: 15px; }
+      .modal-title { font-size: clamp(18px, 5.2vw, 21px); }
+      .modal-actions { flex-direction: column; }
+      .button-row { flex-direction: column; }
+      .button-row .button { flex-basis: auto; width: 100%; }
+      .score-ring { width: clamp(120px, 38vw, 140px); height: clamp(120px, 38vw, 140px); border-width: 8px; }
+      .percentage { font-size: clamp(31px, 9vw, 38px); }
+      .result-message { font-size: clamp(16px, 4.7vw, 19px); }
+      .review-card { padding: 14px; }
+      .review-meta { font-size: clamp(12px, 3.6vw, 14px); }
+      .footer-layout { flex-direction: column; gap: 6px; text-align: center; }
+      .site-footer { width: calc(100% - 20px); padding-bottom: 22px; }
+    }
+
+    /* هواتف صغيرة جدًا */
+    @media (max-width: 380px) {
+      .app-shell { width: calc(100% - 14px); }
+      .header-inner { width: calc(100% - 14px); }
+      .panel { padding: 12px; }
+      .quiz-actions { grid-template-columns: 1fr; }
+      #startPanel { grid-template-columns: 1fr; }
+      .summary-card { padding: 10px 7px; }
+    }
+
+    /* الأجهزة اللوحية والهواتف في الوضع الأفقي */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .app-shell { padding-top: 8px; }
+      .site-header, .header-inner { min-height: 56px; }
+      .badge { display: none; }
+      .modal-box { max-height: calc(100vh - 16px); overflow-y: auto; }
+      .score-ring { width: 112px; height: 112px; margin: 10px auto; }
     }
   </style>
 </head>
+
 <body>
-  <div class="card">
-    <div class="logo-steps" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
+  <header id="siteHeader" class="site-header">
+    <div class="header-inner header-layout">
+        <button id="brandHomeButton" class="brand-area" type="button" aria-label="العودة إلى اختيار المحتوى">
+          <div class="brand-logo-box">
+            <!-- اللوجو مضمّن مباشرة داخل الملف ويعمل دون رابط خارجي -->
+            <img id="brandLogo" class="brand-logo hidden" src="data:image/png;base64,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" alt="شعار أسمو">
+            <span id="brandLogoFallback" class="brand-logo-fallback" aria-hidden="true">أ</span>
+          </div>
+          <div class="brand-copy">
+            <h1 id="brandSiteName">أسمو</h1>
+            <div id="brandSubject" class="brand-subtitle">اللغة العربية</div>
+          </div>
+        </button>
+        <div class="header-actions">
+          <button id="fontSizeButton" class="font-size-button" type="button" aria-label="تغيير حجم الخط" aria-live="polite">
+            <span class="font-size-icon" aria-hidden="true">Aa</span>
+            <span id="fontSizeButtonText" class="font-size-button-label">تكبير الخط</span>
+          </button>
+        </div>
     </div>
-    <h1>أسمو</h1>
-    <p class="tagline">لأن القمة تبدأ بخطوة.</p>
-    <span class="soon">قريبًا</span>
+  </header>
+
+  <main id="appMain" class="app-shell">
+    <section id="heroSection" class="hero asmo-step-pattern">
+      <div class="hero-copy">
+        <span class="hero-badge">منصة تدريب ذكية</span>
+        <h2>لأن القمة تبدأ بخطوة.</h2>
+        <p>تدرّب بذكاء، اعرف مستواك، وركّز على ما تحتاجه فعلًا قبل الامتحان.</p>
+        <button id="heroCtaButton" class="button button-primary hero-cta" type="button" disabled>ابدأ خطوتك</button>
+      </div>
+      <div class="asmo-steps hero-steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </section>
+
+    <nav class="stepper" aria-label="مراحل الاختبار">
+      <div id="stepMarker1" class="step-marker active"><span>1</span>المحتوى</div>
+      <div id="stepMarker2" class="step-marker"><span>2</span>عدد الأسئلة</div>
+      <div id="stepMarker3" class="step-marker"><span>3</span>الاختبار</div>
+      <div id="stepMarker4" class="step-marker"><span>4</span>النتيجة</div>
+    </nav>
+    <div id="compactStepper" class="compact-stepper" aria-live="polite">
+      <div id="compactStepLabel" class="compact-step-label">الخطوة 1 من 4 — المحتوى</div>
+      <div class="compact-step-track"><div id="compactStepFill" class="compact-step-fill"></div></div>
+    </div>
+
+    <section id="loadingState" class="state-card" aria-live="polite">
+      <div class="step-loader" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div>نجهّز لك أول خطوة...</div>
+    </section>
+
+    <section id="errorState" class="state-card error-card hidden" role="alert">
+      <div id="errorMessage">تعذر تحميل المحتوى. حاول تحديث الصفحة.</div>
+      <button id="retryLoadButton" class="button button-secondary" type="button">إعادة المحاولة</button>
+    </section>
+
+    <section id="selectionScreen" class="screen hidden">
+      <div class="panel">
+        <h2 class="section-heading">اختر الفصل الدراسي</h2>
+        <p class="section-note">ستظهر الوحدات المنشورة المتاحة في الفصل المحدد.</p>
+        <div id="semesterChoices" class="choice-grid"></div>
+      </div>
+
+      <div id="unitPanel" class="panel hidden">
+        <h2 class="section-heading">اختر الوحدات</h2>
+        <p class="section-note">يمكنك اختيار أكثر من وحدة.</p>
+        <div id="unitChoices" class="choice-grid"></div>
+      </div>
+
+      <div id="lessonPanel" class="panel hidden">
+        <h2 class="section-heading">ما الذي تريد التدرب عليه؟</h2>
+        <p class="section-note">اختر درسًا كاملًا أو أجزاء محددة.</p>
+        <div id="lessonChoices"></div>
+      </div>
+
+      <div id="countPanel" class="panel hidden">
+        <h2 class="section-heading">عدد الأسئلة</h2>
+        <p class="section-note">إذا كان العدد المطلوب أكبر من المتاح، سيُستخدم المتاح كله.</p>
+        <select id="questionCount" class="count-select visually-hidden" aria-label="عدد الأسئلة">
+          <option value="5">5 أسئلة</option>
+          <option value="10" selected>10 أسئلة</option>
+          <option value="15">15 سؤالًا</option>
+          <option value="20">20 سؤالًا</option>
+          <option value="30">30 سؤالًا</option>
+          <option value="all">جميع الأسئلة</option>
+        </select>
+        <div id="countChoices" class="count-chips" role="group" aria-label="اختر عدد الأسئلة">
+          <button class="count-chip" type="button" data-count="5">5</button>
+          <button class="count-chip selected" type="button" data-count="10" aria-pressed="true">10</button>
+          <button class="count-chip" type="button" data-count="15">15</button>
+          <button class="count-chip" type="button" data-count="20">20</button>
+          <button class="count-chip" type="button" data-count="30">30</button>
+          <button class="count-chip" type="button" data-count="all">الكل</button>
+        </div>
+      </div>
+
+      <div id="startPanel" class="panel hidden">
+        <div id="selectionSummary" class="selection-summary">
+          <div class="selection-summary-title">خطوتك جاهزة</div>
+          <div id="selectionSummaryLine" class="selection-summary-line"></div>
+          <div id="selectionCountLine" class="selection-summary-line"></div>
+          <button id="clearSelectionButton" class="clear-selection-button" type="button">مسح الاختيارات</button>
+        </div>
+        <button id="startButton" class="button button-primary button-wide" type="button" disabled>
+          <span id="startButtonSpinner" class="button-spinner hidden" aria-hidden="true"></span>
+          <span id="startButtonText">ابدأ خطوتك ←</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen hidden">
+      <div class="panel">
+        <div id="quizContext" class="quiz-context"></div>
+        <div class="quiz-topline">
+          <div id="quizProgressLabel" class="quiz-progress-label"></div>
+          <div id="answerCounter"></div>
+        </div>
+        <div id="quizProgressBar" class="progress-track" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"><div id="progressFill" class="progress-fill"></div></div>
+        <div id="questionNavigator" class="question-nav" aria-label="التنقل بين الأسئلة"></div>
+        <div id="navigatorLegend" class="navigator-legend hidden" aria-label="دليل حالات الأسئلة">
+          <span class="legend-item"><span class="legend-swatch current"></span>الحالي</span>
+          <span class="legend-item"><span class="legend-swatch answered"></span>مجاب</span>
+          <span class="legend-item"><span class="legend-swatch"></span>دون إجابة</span>
+        </div>
+        <h2 id="questionText" class="question-text"></h2>
+        <div id="quizOptions" class="quiz-options" role="radiogroup" aria-label="خيارات الإجابة"></div>
+        <p id="answerStatus" class="visually-hidden" aria-live="polite"></p>
+        <div class="quiz-actions">
+          <button id="previousButton" class="button button-secondary" type="button">السابق</button>
+          <button id="nextButton" class="button button-primary" type="button">التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen hidden">
+      <div class="panel result-header asmo-step-pattern">
+        <h2>نتيجة الاختبار</h2>
+        <div id="resultCelebration" class="result-celebration" aria-hidden="true"><span class="sparkle">✦</span><span class="sparkle">✧</span><span class="sparkle">✦</span></div>
+        <div class="score-ring">
+          <div>
+            <div id="percentageText" class="percentage"></div>
+          </div>
+        </div>
+        <div id="scoreText" class="result-grade"></div>
+        <p id="resultMessage" class="result-message"></p>
+        <div class="result-level">
+          <div id="resultLevelSteps" class="result-level-steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p id="resultLevelText" class="result-level-text"></p>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card summary-success"><strong id="correctCount"></strong>إجابات صحيحة</div>
+          <div class="summary-card summary-error"><strong id="wrongCount"></strong>إجابات خاطئة</div>
+          <div class="summary-card summary-neutral"><strong id="unansweredCount"></strong>دون إجابة</div>
+        </div>
+        <div id="perfectBanner" class="perfect-banner hidden" aria-hidden="true">
+          <span class="perfect-banner-icon" aria-hidden="true">✦</span>
+          <span>إتقان كامل — وصلت إلى القمة في هذا الاختبار.</span>
+        </div>
+        <div class="button-row">
+          <button id="retryMistakesButton" class="button button-primary hidden" type="button">تدرّب على أخطائك</button>
+          <button id="reviewButton" class="button button-primary" type="button">مراجعة الإجابات</button>
+          <button id="newQuizButton" class="button button-tertiary" type="button">اختبار جديد</button>
+          <button id="backToSelectionButton" class="button button-text" type="button">تغيير المحتوى</button>
+        </div>
+      </div>
+      <div id="reviewPanel" class="panel hidden">
+        <h2 class="section-heading">مراجعة الإجابات</h2>
+        <div id="reviewFilters" class="review-filters" aria-label="تصفية المراجعة"></div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer">
+    <div class="footer-layout">
+      <div id="footerBrand" class="footer-brand">أسمو</div>
+      <div class="footer-note">
+        <div>© <span id="footerYear"></span> <span id="footerOwner">المعلمة أسماء الجاموس</span></div>
+        <div><span id="footerSubject">مادة اللغة العربية</span> • جميع الحقوق محفوظة.</div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+    <div id="modalBox" class="modal-box" tabindex="-1">
+      <div class="modal-icon" aria-hidden="true">!</div>
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <p id="modalText" class="modal-text"></p>
+      <div class="modal-actions">
+        <button id="modalSecondaryButton" class="button button-secondary" type="button"></button>
+        <button id="modalPrimaryButton" class="button button-primary" type="button"></button>
+      </div>
+    </div>
   </div>
+
+  <script>
+    // ==================== State ====================
+    const APP_CONFIG = Object.freeze({
+      siteName: 'أسمو',
+      subjectName: 'اللغة العربية',
+      ownerName: 'المعلمة أسماء الجاموس',
+      tagline: 'لأن القمة تبدأ بخطوة.',
+      description: 'منصة تدريب ذكية تساعدك على قياس مستواك، اكتشاف نقاط ضعفك، والاستعداد بثقة للثانوية العامة.',
+      logoUrl: '',
+      copyrightStartYear: 2026,
+      apiUrl: 'https://script.google.com/macros/s/AKfycby_Fh53ib630Vdi11aZPc0FZV30F1Hwr5B-pVUhaP86zO6Ys0bgE8wpS121XljXXlAu/exec'
+    });
+
+    // ==================== API Helper ====================
+    // يستبدل google.script.run بـ fetch للتواصل مع Apps Script API
+    function callApi(action, params) {
+      return new Promise(function (resolve, reject) {
+        fetch(APP_CONFIG.apiUrl, {
+          method: 'POST',
+          body: JSON.stringify({ action: action, params: params || {} })
+        })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (result) {
+          if (result && result.success) {
+            resolve(result.data);
+          } else {
+            const message = (result && result.error) ? result.error : 'حدث خطأ غير متوقع.';
+            const error = new Error(message);
+            reject(error);
+          }
+        })
+        .catch(function (err) {
+          reject(err);
+        });
+      });
+    }
+
+    const state = {
+      courseStructure: [],
+      selectedSemester: null,
+      selectedUnits: new Set(),
+      quizSessionId: '',
+      currentQuiz: [],
+      currentQuestionIndex: 0,
+      userAnswers: {},
+      result: null,
+      lastFocusedElement: null,
+      grading: false,
+      fontLevel: 'normal',
+      quizActive: false,
+      modalCanClose: true,
+      savedQuizPromptShown: false
+    };
+
+    const elements = {};
+
+    // ==================== Initialization ====================
+    document.addEventListener('DOMContentLoaded', initializeApp);
+
+    function initializeApp() {
+      cacheElements();
+      bindStaticEvents();
+      initializeBrandText();
+      initializeLogo();
+      initializeFontPreference();
+      loadCourseStructure();
+    }
+
+    function cacheElements() {
+      const ids = [
+        'loadingState', 'errorState', 'errorMessage', 'retryLoadButton', 'selectionScreen',
+        'semesterChoices', 'unitPanel', 'unitChoices', 'lessonPanel', 'lessonChoices',
+        'countPanel', 'questionCount', 'countChoices', 'startPanel', 'startButton', 'clearSelectionButton', 'quizScreen',
+        'selectionSummaryLine', 'selectionCountLine', 'startButtonSpinner', 'startButtonText',
+        'quizContext', 'quizProgressLabel', 'answerCounter', 'quizProgressBar', 'progressFill', 'questionNavigator', 'navigatorLegend',
+        'questionText', 'quizOptions', 'answerStatus', 'previousButton', 'nextButton',
+        'resultScreen', 'percentageText', 'scoreText', 'resultMessage', 'resultLevelSteps', 'resultLevelText', 'correctCount',
+        'wrongCount', 'unansweredCount', 'resultCelebration', 'perfectBanner', 'reviewButton', 'retryMistakesButton',
+        'newQuizButton', 'backToSelectionButton', 'reviewPanel', 'reviewFilters', 'reviewList',
+        'siteHeader', 'appMain', 'heroSection', 'siteFooter', 'footerBrand', 'footerYear', 'footerOwner', 'footerSubject',
+        'modalOverlay', 'modalBox', 'modalTitle', 'modalText', 'modalSecondaryButton', 'modalPrimaryButton',
+        'brandHomeButton', 'brandLogo', 'brandLogoFallback', 'brandSiteName', 'brandSubject', 'siteFavicon', 'fontSizeButton', 'fontSizeButtonText', 'heroCtaButton',
+        'stepMarker1', 'stepMarker2', 'stepMarker3', 'stepMarker4', 'compactStepLabel', 'compactStepFill'
+      ];
+      ids.forEach(function (id) { elements[id] = document.getElementById(id); });
+    }
+
+    function bindStaticEvents() {
+      elements.retryLoadButton.addEventListener('click', loadCourseStructure);
+      elements.fontSizeButton.addEventListener('click', cycleFontSize);
+      elements.heroCtaButton.addEventListener('click', focusFirstSelectionStep);
+      elements.startButton.addEventListener('click', requestQuiz);
+      elements.questionCount.addEventListener('change', updateSelectionSummary);
+      elements.countChoices.addEventListener('click', handleCountChoice);
+      elements.clearSelectionButton.addEventListener('click', clearContentSelection);
+      elements.brandHomeButton.addEventListener('click', handleBrandHomeClick);
+      elements.previousButton.addEventListener('click', previousQuestion);
+      elements.nextButton.addEventListener('click', nextQuestion);
+      elements.reviewButton.addEventListener('click', toggleReview);
+      elements.retryMistakesButton.addEventListener('click', retryMistakes);
+      elements.newQuizButton.addEventListener('click', resetSelection);
+      elements.backToSelectionButton.addEventListener('click', resetSelection);
+      elements.modalOverlay.addEventListener('click', function (event) {
+        if (event.target === elements.modalOverlay && state.modalCanClose && !state.grading) closeModal();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Tab' && !elements.modalOverlay.classList.contains('hidden')) {
+          trapModalFocus(event);
+        }
+        if (event.key === 'Escape' && !elements.modalOverlay.classList.contains('hidden') && state.modalCanClose && !state.grading) {
+          closeModal();
+        }
+      });
+      window.addEventListener('beforeunload', handleBeforeUnload);
+    }
+
+    function loadCourseStructure() {
+      elements.heroCtaButton.disabled = true;
+      showOnlyState('loading');
+      callApi('getInitialData')
+        .then(function (data) {
+          handleStructureLoaded(data && data.courseStructure ? data.courseStructure : []);
+        })
+        .catch(handleStructureError);
+    }
+
+    function handleStructureLoaded(structure) {
+      if (!Array.isArray(structure) || structure.length === 0) {
+        handleStructureError(new Error('لا يوجد محتوى منشور حاليًا.'));
+        return;
+      }
+      state.courseStructure = structure;
+      elements.heroCtaButton.disabled = false;
+      elements.loadingState.classList.add('hidden');
+      elements.errorState.classList.add('hidden');
+      elements.selectionScreen.classList.remove('hidden');
+      elements.heroSection.classList.remove('hidden');
+      document.body.classList.remove('focus-mode');
+      renderSemesters();
+      updateStepMarkers(1);
+      promptForSavedQuiz();
+    }
+
+    function focusFirstSelectionStep() {
+      const firstChoice = elements.semesterChoices.querySelector('button');
+      elements.selectionScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (firstChoice) {
+        window.setTimeout(function () { firstChoice.focus({ preventScroll: true }); }, 220);
+      }
+    }
+
+    // ==================== Course Structure ====================
+    function renderSemesters() {
+      clearElement(elements.semesterChoices);
+      state.courseStructure.forEach(function (semester) {
+        const button = createElement('button', 'selection-card');
+        button.type = 'button';
+        const unitNumbers = semester.units.map(function (unit) { return Number(unit.unit); }).sort(function (a, b) { return a - b; });
+        const copy = createElement('span', 'selection-copy');
+        copy.appendChild(createElement('span', 'selection-title', getSemesterLabel(semester.semester)));
+        if (unitNumbers.length) {
+          const rangeText = unitNumbers.length === 1
+            ? 'الوحدة ' + unitNumbers[0]
+            : 'الوحدات ' + unitNumbers[0] + '–' + unitNumbers[unitNumbers.length - 1];
+          copy.appendChild(createElement('span', 'selection-subtitle', rangeText));
+        }
+        button.appendChild(copy);
+        button.setAttribute('aria-pressed', String(state.selectedSemester === semester.semester));
+        if (state.selectedSemester === semester.semester) button.classList.add('selected');
+        button.addEventListener('click', function () { selectSemester(semester.semester); });
+        elements.semesterChoices.appendChild(button);
+      });
+    }
+
+    // ==================== Semester Selection ====================
+    function selectSemester(semesterNumber) {
+      if (state.selectedSemester !== semesterNumber) {
+        state.selectedSemester = semesterNumber;
+        state.selectedUnits.clear();
+      }
+      renderSemesters();
+      renderUnits();
+      elements.unitPanel.classList.remove('hidden');
+      elements.lessonPanel.classList.add('hidden');
+      elements.countPanel.classList.add('hidden');
+      elements.startPanel.classList.add('hidden');
+      updateStartButton();
+    }
+
+    // ==================== Unit Selection ====================
+    function renderUnits() {
+      clearElement(elements.unitChoices);
+      const semester = getCurrentSemester();
+      if (!semester) return;
+
+      semester.units.forEach(function (unit) {
+        const label = createElement('label', 'selection-card');
+        const checkbox = createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = state.selectedUnits.has(unit.unit);
+        checkbox.setAttribute('aria-label', getUnitLabel(unit.unit));
+        label.classList.toggle('selected', checkbox.checked);
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(getUnitLabel(unit.unit)));
+        checkbox.addEventListener('change', function () {
+          if (checkbox.checked) state.selectedUnits.add(unit.unit);
+          else state.selectedUnits.delete(unit.unit);
+          label.classList.toggle('selected', checkbox.checked);
+          updateLessons();
+        });
+        elements.unitChoices.appendChild(label);
+      });
+    }
+
+    function updateLessons() {
+      if (state.selectedUnits.size === 0) {
+        elements.lessonPanel.classList.add('hidden');
+        elements.countPanel.classList.add('hidden');
+        elements.startPanel.classList.add('hidden');
+        updateStartButton();
+        return;
+      }
+      elements.lessonPanel.classList.remove('hidden');
+      elements.countPanel.classList.remove('hidden');
+      elements.startPanel.classList.remove('hidden');
+      renderLessons();
+      updateStepMarkers(2);
+    }
+
+    // ==================== Lesson Selection ====================
+    function renderLessons() {
+      clearElement(elements.lessonChoices);
+      const semester = getCurrentSemester();
+      if (!semester) return;
+
+      semester.units.filter(function (unit) {
+        return state.selectedUnits.has(unit.unit);
+      }).forEach(function (unit) {
+        const unitBlock = createElement('section', 'unit-block');
+        const title = createElement('h3', 'unit-title', getUnitLabel(unit.unit));
+        const grid = createElement('div', 'lesson-grid');
+        unitBlock.appendChild(title);
+        unitBlock.appendChild(grid);
+
+        unit.lessons.forEach(function (lesson) {
+          grid.appendChild(buildLessonCard(unit.unit, lesson));
+        });
+        elements.lessonChoices.appendChild(unitBlock);
+      });
+      updateStartButton();
+    }
+
+    function buildLessonCard(unitNumber, lesson) {
+      const card = createElement('article', 'lesson-card');
+      card.dataset.unit = String(unitNumber);
+      card.dataset.lessonType = lesson.lessonType;
+      card.dataset.lessonName = lesson.lessonName;
+
+      const lessonHeader = createElement('div', 'lesson-card-header');
+      const lessonTypeClass = String(lesson.lessonType || '').trim().toLowerCase();
+      lessonHeader.appendChild(createElement('div', 'lesson-type ' + lessonTypeClass, getArabicLessonType(lesson.lessonType)));
+      lessonHeader.appendChild(createElement('div', 'lesson-parts-count', formatArabicCount(lesson.parts.length, 'part')));
+      card.appendChild(lessonHeader);
+      card.appendChild(createElement('div', 'lesson-name', lesson.lessonName));
+      const options = createElement('div', 'lesson-options');
+      const firstPartId = lesson.parts.length ? lesson.parts[0].partId : unitNumber + '-' + lesson.lessonName;
+      const optionsId = 'parts-' + String(firstPartId).replace(/[^a-zA-Z0-9_-]/g, '-');
+      const dropdownButton = createElement('button', 'parts-dropdown-button');
+      const dropdownText = createElement('span', '', 'عرض أجزاء الدرس (' + lesson.parts.length + ')');
+      const dropdownIcon = createElement('span', 'parts-dropdown-icon', '▼');
+
+      dropdownButton.type = 'button';
+      dropdownButton.setAttribute('aria-expanded', 'false');
+      dropdownButton.setAttribute('aria-controls', optionsId);
+      dropdownButton.appendChild(dropdownText);
+      dropdownButton.appendChild(dropdownIcon);
+      options.id = optionsId;
+      dropdownButton.addEventListener('click', function () {
+        const willOpen = !options.classList.contains('open');
+        options.classList.toggle('open', willOpen);
+        dropdownButton.classList.toggle('open', willOpen);
+        dropdownButton.setAttribute('aria-expanded', String(willOpen));
+        dropdownText.textContent = willOpen
+          ? 'إخفاء أجزاء الدرس (' + lesson.parts.length + ')'
+          : 'عرض أجزاء الدرس (' + lesson.parts.length + ')';
+      });
+
+      const wholeLabel = createElement('label', 'lesson-option whole-option');
+      const wholeInput = createElement('input', 'whole-checkbox');
+      wholeInput.type = 'checkbox';
+      wholeInput.setAttribute('aria-label', 'اختيار الدرس كاملًا: ' + lesson.lessonName);
+      wholeLabel.appendChild(wholeInput);
+      const wholeCopy = createElement('span', 'whole-option-copy');
+      wholeCopy.appendChild(createElement('span', '', 'الدرس كاملًا'));
+      wholeCopy.appendChild(createElement('span', 'whole-option-note', 'يشمل جميع أجزاء الدرس'));
+      wholeLabel.appendChild(wholeCopy);
+      options.appendChild(wholeLabel);
+
+      lesson.parts.forEach(function (part) {
+        const partLabel = createElement('label', 'lesson-option');
+        const partInput = createElement('input', 'part-checkbox');
+        partInput.type = 'checkbox';
+        partInput.value = part.partId;
+        partInput.setAttribute('aria-label', part.partName || part.partId);
+        partLabel.appendChild(partInput);
+        partLabel.appendChild(createElement('span', 'part-name', part.partName || part.partId));
+        if (part.partPreview) partLabel.appendChild(createElement('div', 'part-preview', part.partPreview));
+        partInput.addEventListener('change', function () {
+          partLabel.classList.toggle('selected', partInput.checked);
+          updateStartButton();
+        });
+        options.appendChild(partLabel);
+      });
+
+      wholeInput.addEventListener('change', function () {
+        const partInputs = card.querySelectorAll('.part-checkbox');
+        partInputs.forEach(function (input) {
+          input.checked = wholeInput.checked;
+          input.disabled = wholeInput.checked;
+          input.closest('.lesson-option').classList.toggle('selected', wholeInput.checked);
+          input.closest('.lesson-option').classList.toggle('disabled', wholeInput.checked);
+        });
+        wholeLabel.classList.toggle('selected', wholeInput.checked);
+        updateStartButton();
+      });
+
+      card.appendChild(dropdownButton);
+      card.appendChild(options);
+      return card;
+    }
+
+    function collectSelection() {
+      return Array.from(document.querySelectorAll('.lesson-card')).reduce(function (result, card) {
+        const whole = card.querySelector('.whole-checkbox');
+        const allParts = Array.from(card.querySelectorAll('.part-checkbox'));
+        const selectedParts = allParts.filter(function (input) { return input.checked; });
+        if (!whole.checked && selectedParts.length === 0) return result;
+
+        result.push({
+          semester: state.selectedSemester,
+          unit: Number(card.dataset.unit),
+          lessonType: card.dataset.lessonType,
+          lessonName: card.dataset.lessonName,
+          mode: whole.checked ? 'whole' : 'parts',
+          partIds: (whole.checked ? allParts : selectedParts).map(function (input) { return input.value; })
+        });
+        return result;
+      }, []);
+    }
+
+    function updateStartButton() {
+      elements.startButton.disabled = collectSelection().length === 0;
+      updateSelectionSummary();
+    }
+
+    function updateSelectionSummary() {
+      const selections = collectSelection();
+      const lessonCount = selections.length;
+      const partCount = selections.reduce(function (sum, selection) { return sum + selection.partIds.length; }, 0);
+      const unitCount = new Set(selections.map(function (selection) { return selection.unit; })).size;
+      const semesterText = state.selectedSemester ? getSemesterLabel(state.selectedSemester) : 'لم يُحدد فصل';
+      const requestedCount = elements.questionCount.value === 'all' ? 'جميع الأسئلة' : elements.questionCount.value;
+
+      elements.selectionSummaryLine.textContent = semesterText + ' • ' + formatArabicCount(unitCount, 'unit') + ' • ' + formatArabicCount(lessonCount, 'lesson');
+      elements.selectionCountLine.textContent = formatArabicCount(partCount, 'part') + ' • عدد الأسئلة: ' + requestedCount;
+    }
+
+    function handleCountChoice(event) {
+      const button = event.target.closest('.count-chip');
+      if (!button) return;
+      const value = button.dataset.count;
+      elements.questionCount.value = value;
+      Array.from(elements.countChoices.children).forEach(function (chip) {
+        const isSelected = chip === button;
+        chip.classList.toggle('selected', isSelected);
+        chip.setAttribute('aria-pressed', String(isSelected));
+      });
+      updateSelectionSummary();
+    }
+
+    function clearContentSelection() {
+      resetSelection();
+    }
+
+    function handleBrandHomeClick() {
+      if (!state.quizActive) {
+        resetSelection();
+        return;
+      }
+      openModal({
+        title: 'هل تريد مغادرة الاختبار؟',
+        text: 'ستفقد إجابات الاختبار الحالي.',
+        secondaryText: 'متابعة الاختبار',
+        primaryText: 'مغادرة الاختبار',
+        onSecondary: closeModal,
+        onPrimary: resetSelection
+      });
+    }
+
+    // ==================== Quiz Creation ====================
+    function requestQuiz() {
+      const selections = collectSelection();
+      if (!selections.length) {
+        showInfoModal('اختر المحتوى', 'اختر درسًا كاملًا أو جزءًا واحدًا على الأقل.', 'العودة للاختيارات');
+        return;
+      }
+      setStartLoading(true);
+      callApi('generateQuizFromSelection', {
+        selections: selections,
+        requestedCount: elements.questionCount.value
+      })
+        .then(function (result) {
+          setStartLoading(false);
+          receiveQuiz(result);
+        })
+        .catch(function (error) {
+          setStartLoading(false);
+          showTechnicalError(error);
+        });
+    }
+
+    function receiveQuiz(result) {
+      if (!result || !Array.isArray(result.questions) || result.selectedCount === 0) {
+        showInfoModal('لا توجد أسئلة', 'لا توجد أسئلة متاحة حاليًا لهذا الاختيار.', 'العودة للاختيارات');
+        return;
+      }
+      state.quizSessionId = result.quizSessionId;
+      state.currentQuiz = result.questions;
+      state.currentQuestionIndex = 0;
+      state.userAnswers = {};
+      state.result = null;
+      state.quizActive = false;
+      clearSavedQuiz();
+      state.quizActive = true;
+      saveQuizProgress();
+      showQuizScreen();
+    }
+
+    function setStartLoading(isLoading) {
+      elements.startButton.disabled = isLoading || collectSelection().length === 0;
+      elements.startButtonSpinner.classList.toggle('hidden', !isLoading);
+      elements.startButtonText.textContent = isLoading ? 'نجهّز اختبارك...' : 'ابدأ خطوتك ←';
+    }
+
+    function showQuizScreen() {
+      elements.selectionScreen.classList.add('hidden');
+      elements.resultScreen.classList.add('hidden');
+      elements.heroSection.classList.add('hidden');
+      elements.quizScreen.classList.remove('hidden');
+      document.body.classList.add('focus-mode');
+      updateStepMarkers(3);
+      renderQuestionNavigator();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== Quiz Rendering ====================
+    function renderCurrentQuestion() {
+      const question = state.currentQuiz[state.currentQuestionIndex];
+      if (!question) return;
+
+      const currentNumber = state.currentQuestionIndex + 1;
+      elements.quizContext.textContent = [APP_CONFIG.subjectName, question.skill].filter(Boolean).join(' · ');
+      elements.quizProgressLabel.textContent = 'السؤال ' + currentNumber + ' من ' + state.currentQuiz.length;
+      elements.progressFill.style.width = Math.round((currentNumber / state.currentQuiz.length) * 100) + '%';
+      elements.quizProgressBar.setAttribute('aria-valuemax', String(state.currentQuiz.length));
+      elements.quizProgressBar.setAttribute('aria-valuenow', String(currentNumber));
+      elements.quizProgressBar.setAttribute('aria-valuetext', 'السؤال ' + currentNumber + ' من ' + state.currentQuiz.length);
+      elements.questionText.textContent = question.question;
+      clearElement(elements.quizOptions);
+
+      Object.keys(question.options || {}).forEach(function (key) {
+        const optionText = question.options[key];
+        if (!String(optionText || '').trim()) return;
+
+        const label = createElement('label', 'quiz-option');
+        const radio = createElement('input');
+        const optionLetters = { A: 'أ', B: 'ب', C: 'ج', D: 'د' };
+        const keyBadge = createElement('span', 'option-key', optionLetters[key] || key);
+        const text = createElement('span', '', optionText);
+        radio.type = 'radio';
+        radio.name = 'quizAnswer';
+        radio.value = key;
+        radio.checked = state.userAnswers[question.questionId] === key;
+        if (radio.checked) label.classList.add('selected');
+        radio.addEventListener('change', function () {
+          saveAnswer(question.questionId, key);
+          Array.from(elements.quizOptions.children).forEach(function (item) {
+            item.classList.toggle('selected', item === label);
+          });
+        });
+        label.appendChild(radio);
+        label.appendChild(keyBadge);
+        label.appendChild(text);
+        elements.quizOptions.appendChild(label);
+      });
+      updateQuizNavigation();
+    }
+
+    function renderQuestionNavigator() {
+      clearElement(elements.questionNavigator);
+      state.currentQuiz.forEach(function (question, index) {
+        const button = createElement('button', 'question-dot', String(index + 1));
+        button.type = 'button';
+        button.setAttribute('aria-label', 'الانتقال إلى السؤال ' + (index + 1));
+        button.addEventListener('click', function () { goToQuestion(index); });
+        elements.questionNavigator.appendChild(button);
+      });
+      elements.navigatorLegend.classList.toggle('hidden', state.currentQuiz.length < 10);
+      updateQuestionNavigator();
+    }
+
+    function updateQuestionNavigator() {
+      Array.from(elements.questionNavigator.children).forEach(function (button, index) {
+        const question = state.currentQuiz[index];
+        button.classList.toggle('answered', Boolean(state.userAnswers[question.questionId]));
+        button.classList.toggle('current', index === state.currentQuestionIndex);
+        button.setAttribute('aria-current', index === state.currentQuestionIndex ? 'step' : 'false');
+      });
+    }
+
+    // ==================== Answers ====================
+    function saveAnswer(questionId, answerKey) {
+      state.userAnswers[questionId] = answerKey;
+      saveQuizProgress();
+      updateQuizNavigation();
+    }
+
+    function updateQuizNavigation() {
+      const answeredCount = Object.keys(state.userAnswers).filter(function (questionId) {
+        return Boolean(state.userAnswers[questionId]);
+      }).length;
+      elements.previousButton.disabled = state.currentQuestionIndex === 0;
+      elements.nextButton.textContent = state.currentQuestionIndex === state.currentQuiz.length - 1
+        ? 'إنهاء الاختبار'
+        : 'التالي';
+      elements.nextButton.classList.toggle('finish-action', state.currentQuestionIndex === state.currentQuiz.length - 1);
+      elements.answerCounter.textContent = 'أجبت عن ' + answeredCount;
+      elements.answerStatus.textContent = 'أجبت عن ' + answeredCount + ' من ' + state.currentQuiz.length + ' أسئلة';
+      updateQuestionNavigator();
+    }
+
+    // ==================== Navigation ====================
+    function previousQuestion() {
+      if (state.currentQuestionIndex > 0) goToQuestion(state.currentQuestionIndex - 1);
+    }
+
+    function nextQuestion() {
+      if (state.currentQuestionIndex < state.currentQuiz.length - 1) {
+        goToQuestion(state.currentQuestionIndex + 1);
+      } else {
+        requestFinish();
+      }
+    }
+
+    function goToQuestion(index) {
+      if (index < 0 || index >= state.currentQuiz.length) return;
+      state.currentQuestionIndex = index;
+      saveQuizProgress();
+      renderCurrentQuestion();
+      const currentDot = elements.questionNavigator.children[index];
+      if (currentDot) currentDot.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      elements.quizScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== Finish Modal ====================
+    function requestFinish() {
+      const unansweredCount = state.currentQuiz.filter(function (question) {
+        return !state.userAnswers[question.questionId];
+      }).length;
+
+      if (unansweredCount === 0) {
+        openModal({
+          title: 'هل تريد إنهاء الاختبار؟',
+          text: 'لقد أجبت عن جميع الأسئلة. بعد الإنهاء ستظهر النتيجة ومراجعة الإجابات.',
+          secondaryText: 'العودة للاختبار',
+          primaryText: 'إنهاء وعرض النتيجة',
+          onSecondary: closeModal,
+          onPrimary: function () { closeModal(false); submitQuiz(); }
+        });
+        return;
+      }
+
+      openModal({
+        title: 'لديك أسئلة لم تُجب عنها',
+        text: 'لديك ' + unansweredCount + ' سؤالًا دون إجابة.',
+        secondaryText: 'مراجعة الأسئلة غير المجابة',
+        primaryText: 'إنهاء رغم ذلك',
+        onSecondary: function () {
+          closeModal(false);
+          goToFirstUnansweredQuestion();
+        },
+        onPrimary: function () { closeModal(false); submitQuiz(); }
+      });
+    }
+
+    function goToFirstUnansweredQuestion() {
+      const index = state.currentQuiz.findIndex(function (question) {
+        return !state.userAnswers[question.questionId];
+      });
+      if (index >= 0) goToQuestion(index);
+    }
+
+    function submitQuiz() {
+      if (state.grading) return;
+      state.grading = true;
+      elements.nextButton.disabled = true;
+      elements.nextButton.textContent = 'يتم حساب النتيجة...';
+
+      callApi('gradeQuiz', {
+        quizSessionId: state.quizSessionId,
+        userAnswers: state.userAnswers
+      })
+        .then(function (result) {
+          state.grading = false;
+          elements.nextButton.disabled = false;
+          state.result = result;
+          state.quizActive = false;
+          clearSavedQuiz();
+          showResult();
+        })
+        .catch(function (error) {
+          state.grading = false;
+          elements.nextButton.disabled = false;
+          updateQuizNavigation();
+          showTechnicalError(error);
+        });
+    }
+
+    // ==================== Results ====================
+    function showResult() {
+      const result = state.result;
+      elements.quizScreen.classList.add('hidden');
+      elements.selectionScreen.classList.add('hidden');
+      elements.heroSection.classList.add('hidden');
+      elements.resultScreen.classList.remove('hidden');
+      document.body.classList.remove('focus-mode');
+      elements.percentageText.textContent = result.percentage + '%';
+      document.querySelector('.score-ring').style.setProperty('--score-percent', String(result.percentage));
+      elements.scoreText.textContent = result.correctCount + ' / ' + result.totalQuestions + ' — ' + getResultGrade(result.percentage);
+      elements.correctCount.textContent = result.correctCount;
+      elements.wrongCount.textContent = result.wrongCount;
+      elements.unansweredCount.textContent = result.unansweredCount;
+      elements.resultMessage.textContent = getPerformanceMessage(result.percentage);
+      const resultLevel = getResultLevel(result.percentage);
+      Array.from(elements.resultLevelSteps.children).forEach(function (step, index) {
+        step.classList.toggle('filled', index < resultLevel.stepCount);
+      });
+      elements.resultLevelText.textContent = 'مستواك في هذا الاختبار: ' + resultLevel.label;
+      elements.resultCelebration.classList.toggle('show', result.percentage >= 90 && result.percentage < 100);
+      const isPerfect = result.percentage === 100;
+      const hasRetryQuestions = result.retryQuestionIds.length > 0;
+      // Show the perfect-score banner only when there are no wrong or unanswered questions.
+      elements.perfectBanner.classList.toggle('hidden', !isPerfect);
+      elements.perfectBanner.setAttribute('aria-hidden', String(!isPerfect));
+      // Primary CTA is retry-mistakes when there are mistakes, otherwise review is primary.
+      elements.retryMistakesButton.classList.toggle('hidden', !hasRetryQuestions);
+      ['button-mint', 'button-secondary', 'button-tertiary'].forEach(function (className) {
+        elements.retryMistakesButton.classList.remove(className);
+      });
+      elements.retryMistakesButton.classList.add('button-primary');
+      ['button-primary', 'button-mint', 'button-tertiary'].forEach(function (className) {
+        elements.reviewButton.classList.remove(className);
+      });
+      elements.reviewButton.classList.add(hasRetryQuestions ? 'button-secondary' : 'button-primary');
+      elements.reviewPanel.classList.add('hidden');
+      elements.reviewButton.textContent = 'مراجعة الإجابات';
+      buildReview(result.review);
+      updateStepMarkers(4);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getPerformanceMessage(percentage) {
+      if (percentage === 100) return 'أحسنت! وصلت إلى القمة في هذا الاختبار ✨';
+      if (percentage >= 90) return 'ممتاز! أنت قريب جدًا من الإتقان.';
+      if (percentage >= 75) return 'أداء قوي. خطوة مراجعة قصيرة تكمل تقدّمك.';
+      if (percentage >= 60) return 'تقدّم جيد. ركّز الآن على الأخطاء.';
+      return 'هذه بداية واضحة؛ راجع أخطاءك ثم جرّب خطوة جديدة.';
+    }
+
+    function getResultLevel(percentage) {
+      if (percentage >= 90) return { stepCount: 4, label: 'قمة' };
+      if (percentage >= 75) return { stepCount: 3, label: 'تمكّن' };
+      if (percentage >= 60) return { stepCount: 2, label: 'تقدّم' };
+      return { stepCount: 1, label: 'بداية' };
+    }
+
+    function getResultGrade(percentage) {
+      if (percentage === 100) return 'إتقان كامل';
+      if (percentage >= 90) return 'ممتاز';
+      if (percentage >= 80) return 'جيد جدًا';
+      if (percentage >= 70) return 'جيد';
+      if (percentage >= 60) return 'مقبول';
+      return 'يحتاج مراجعة';
+    }
+
+    // ==================== Review ====================
+    function buildReview(reviewItems) {
+      clearElement(elements.reviewList);
+      buildReviewFilters(reviewItems);
+      const useAccordion = reviewItems.length > 10;
+      elements.reviewList.classList.toggle('compact', useAccordion);
+
+      reviewItems.forEach(function (item) {
+        const card = createElement('article', 'review-card ' + item.status);
+        card.dataset.status = item.status;
+
+        // Body: question, options, meta, explanation
+        const body = createElement('div', 'review-body');
+        body.appendChild(createElement('div', 'review-question', item.question));
+
+        const options = createElement('div', 'review-options');
+        Object.keys(item.options || {}).forEach(function (key) {
+          const text = item.options[key];
+          if (!String(text || '').trim()) return;
+          const option = createElement('div', 'review-option');
+          if (key === item.correctAnswer) option.classList.add('correct-answer');
+          if (key === item.userAnswer && item.userAnswer !== item.correctAnswer) option.classList.add('wrong-answer');
+          option.textContent = getOptionLetter(key) + ' — ' + text;
+          options.appendChild(option);
+        });
+        body.appendChild(options);
+
+        const meta = createElement('div', 'review-meta');
+        meta.appendChild(createElement('div', '', getReviewStatusText(item.status)));
+        meta.appendChild(createElement('div', '', 'إجابتك: ' + getAnswerText(item.options, item.userAnswer, 'لم تتم الإجابة')));
+        meta.appendChild(createElement('div', '', 'الإجابة الصحيحة: ' + getAnswerText(item.options, item.correctAnswer, 'غير متاحة')));
+        body.appendChild(meta);
+
+        if (item.explanation) {
+          const explanation = createElement('div', 'explanation');
+          const header = createElement('div', 'explanation-header');
+          header.appendChild(createElement('span', 'explanation-icon', 'ⓘ'));
+          header.appendChild(createElement('span', '', 'التفسير'));
+          explanation.appendChild(header);
+          explanation.appendChild(createElement('div', 'explanation-body', item.explanation));
+          body.appendChild(explanation);
+        }
+
+        if (useAccordion) {
+          // Toggle header
+          const toggle = createElement('button', 'review-toggle');
+          toggle.type = 'button';
+          toggle.setAttribute('aria-expanded', 'false');
+          const titleWrap = createElement('span', 'review-toggle-title');
+          titleWrap.appendChild(createElement('span', '', 'السؤال ' + item.number));
+          titleWrap.appendChild(createElement('span', 'review-toggle-status', getReviewStatusChip(item.status)));
+          toggle.appendChild(titleWrap);
+          toggle.appendChild(createElement('span', 'review-toggle-chevron', '▼'));
+          toggle.addEventListener('click', function () { toggleReviewCard(card); });
+          card.appendChild(toggle);
+          card.appendChild(body);
+        } else {
+          card.appendChild(createElement('div', 'review-number', 'السؤال ' + item.number));
+          Array.from(body.children).forEach(function (child) { card.appendChild(child); });
+        }
+        elements.reviewList.appendChild(card);
+      });
+    }
+
+    function getReviewStatusChip(status) {
+      if (status === 'correct') return '✓ صحيح';
+      if (status === 'wrong') return '✕ يحتاج مراجعة';
+      return '— دون إجابة';
+    }
+
+    function buildReviewFilters(reviewItems) {
+      clearElement(elements.reviewFilters);
+      const counts = {
+        all: reviewItems.length,
+        wrong: reviewItems.filter(function (item) { return item.status === 'wrong'; }).length,
+        unanswered: reviewItems.filter(function (item) { return item.status === 'unanswered'; }).length,
+        correct: reviewItems.filter(function (item) { return item.status === 'correct'; }).length
+      };
+      const filters = [
+        { key: 'all', label: 'الكل' },
+        { key: 'wrong', label: 'الأخطاء' },
+        { key: 'unanswered', label: 'دون إجابة' },
+        { key: 'correct', label: 'الصحيحة' }
+      ];
+
+      filters.forEach(function (filter, index) {
+        const button = createElement('button', 'review-filter' + (index === 0 ? ' active' : ''), filter.label + ' (' + counts[filter.key] + ')');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(index === 0));
+        button.addEventListener('click', function () { filterReview(filter.key, button); });
+        elements.reviewFilters.appendChild(button);
+      });
+    }
+
+    function filterReview(status, activeButton) {
+      Array.from(elements.reviewFilters.children).forEach(function (button) {
+        const isActive = button === activeButton;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+      Array.from(elements.reviewList.children).forEach(function (card) {
+        card.classList.toggle('hidden', status !== 'all' && card.dataset.status !== status);
+      });
+    }
+
+    function toggleReview() {
+      const willOpen = elements.reviewPanel.classList.contains('hidden');
+      elements.reviewPanel.classList.toggle('hidden', !willOpen);
+      elements.reviewButton.textContent = willOpen ? 'إخفاء المراجعة' : 'مراجعة الإجابات';
+      if (willOpen) elements.reviewPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== Restart ====================
+    function retryMistakes() {
+      if (!state.result || !state.result.retryQuestionIds.length) return;
+      setResultButtonsDisabled(true);
+      elements.retryMistakesButton.textContent = 'يتم تجهيز الاختبار...';
+      callApi('generateQuizFromQuestionIds', {
+        questionIds: state.result.retryQuestionIds
+      })
+        .then(function (result) {
+          setResultButtonsDisabled(false);
+          elements.retryMistakesButton.textContent = 'تدرّب على أخطائك';
+          receiveQuiz(result);
+        })
+        .catch(function (error) {
+          setResultButtonsDisabled(false);
+          elements.retryMistakesButton.textContent = 'تدرّب على أخطائك';
+          showTechnicalError(error);
+        });
+    }
+
+    // ==================== Review accordion (>10 questions) ====================
+    function toggleReviewCard(card) {
+      const isOpen = card.classList.contains('open');
+      card.classList.toggle('open', !isOpen);
+      const toggle = card.querySelector('.review-toggle');
+      if (toggle) toggle.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    function resetSelection() {
+      closeModal();
+      state.selectedSemester = null;
+      state.selectedUnits.clear();
+      state.quizSessionId = '';
+      state.currentQuiz = [];
+      state.currentQuestionIndex = 0;
+      state.userAnswers = {};
+      state.result = null;
+      elements.quizScreen.classList.add('hidden');
+      elements.resultScreen.classList.add('hidden');
+      elements.reviewPanel.classList.add('hidden');
+      elements.selectionScreen.classList.remove('hidden');
+      elements.heroSection.classList.remove('hidden');
+      document.body.classList.remove('focus-mode');
+      elements.unitPanel.classList.add('hidden');
+      elements.lessonPanel.classList.add('hidden');
+      elements.countPanel.classList.add('hidden');
+      elements.startPanel.classList.add('hidden');
+      renderSemesters();
+      updateStepMarkers(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setResultButtonsDisabled(disabled) {
+      [elements.reviewButton, elements.retryMistakesButton, elements.newQuizButton, elements.backToSelectionButton]
+        .forEach(function (button) { button.disabled = disabled; });
+    }
+
+    // ==================== Quiz recovery ====================
+    function saveQuizProgress() {
+      if (!state.quizActive || !state.quizSessionId) return;
+      const savedQuiz = {
+        quizSessionId: state.quizSessionId,
+        currentQuestionIndex: state.currentQuestionIndex,
+        userAnswers: state.userAnswers
+      };
+      try {
+        window.sessionStorage.setItem('questionBankActiveQuiz', JSON.stringify(savedQuiz));
+      } catch (error) {
+        // يستمر الاختبار بصورة طبيعية إذا منع المتصفح التخزين المؤقت.
+      }
+    }
+
+    function getSavedQuiz() {
+      try {
+        const rawValue = window.sessionStorage.getItem('questionBankActiveQuiz');
+        return rawValue ? JSON.parse(rawValue) : null;
+      } catch (error) {
+        clearSavedQuiz();
+        return null;
+      }
+    }
+
+    function clearSavedQuiz() {
+      try {
+        window.sessionStorage.removeItem('questionBankActiveQuiz');
+      } catch (error) {
+        // لا يوجد إجراء إضافي مطلوب.
+      }
+    }
+
+    function promptForSavedQuiz() {
+      if (state.savedQuizPromptShown) return;
+      const savedQuiz = getSavedQuiz();
+      if (!savedQuiz || !savedQuiz.quizSessionId) return;
+      state.savedQuizPromptShown = true;
+
+      openModal({
+        title: 'يوجد اختبار غير مكتمل',
+        text: 'هل تريد متابعة الاختبار من حيث توقفت؟',
+        secondaryText: 'بدء اختبار جديد',
+        primaryText: 'متابعة الاختبار',
+        onSecondary: function () { clearSavedQuiz(); closeModal(); },
+        onPrimary: function () { closeModal(false); resumeSavedQuiz(savedQuiz); }
+      });
+    }
+
+    function resumeSavedQuiz(savedQuiz) {
+      callApi('resumeQuizSession', { quizSessionId: savedQuiz.quizSessionId })
+        .then(function (result) {
+          if (!result || !Array.isArray(result.questions) || !result.questions.length) {
+            handleExpiredSavedQuiz();
+            return;
+          }
+          state.quizSessionId = result.quizSessionId;
+          state.currentQuiz = result.questions;
+          state.currentQuestionIndex = Math.min(
+            Math.max(Number(savedQuiz.currentQuestionIndex) || 0, 0),
+            result.questions.length - 1
+          );
+          state.userAnswers = savedQuiz.userAnswers && typeof savedQuiz.userAnswers === 'object'
+            ? savedQuiz.userAnswers
+            : {};
+          state.result = null;
+          state.quizActive = true;
+          showQuizScreen();
+        })
+        .catch(handleExpiredSavedQuiz);
+    }
+
+    function handleExpiredSavedQuiz() {
+      state.quizActive = false;
+      clearSavedQuiz();
+      openModal({
+        title: 'انتهت جلسة الاختبار',
+        text: 'انتهت جلسة الاختبار. يمكنك بدء اختبار جديد.',
+        primaryText: 'بدء اختبار جديد',
+        onPrimary: resetSelection
+      });
+    }
+
+    function handleBeforeUnload(event) {
+      if (!state.quizActive) return;
+      saveQuizProgress();
+      event.preventDefault();
+      event.returnValue = '';
+    }
+
+    // ==================== Errors ====================
+    function handleStructureError(error) {
+      console.error(error);
+      elements.loadingState.classList.add('hidden');
+      elements.selectionScreen.classList.add('hidden');
+      elements.errorState.classList.remove('hidden');
+      elements.errorMessage.textContent = 'تعذر تحميل المحتوى. حاول تحديث الصفحة.';
+    }
+
+    function showTechnicalError(error) {
+      console.error(error);
+      const message = error && error.message
+        ? String(error.message)
+        : 'حدث خطأ تقني غير متوقع. حاول مرة أخرى.';
+      if (message.indexOf('انتهت جلسة الاختبار') !== -1) {
+        state.quizActive = false;
+        clearSavedQuiz();
+        openModal({
+          title: 'انتهت جلسة الاختبار',
+          text: 'انتهت جلسة الاختبار. يمكنك بدء اختبار جديد.',
+          primaryText: 'بدء اختبار جديد',
+          onPrimary: resetSelection
+        });
+        return;
+      }
+      showInfoModal('تعذر إكمال العملية', 'حدث خطأ أثناء تنفيذ العملية. حاول مرة أخرى.', 'حسنًا');
+    }
+
+    // ==================== Modal utilities ====================
+    function showInfoModal(title, text, buttonText) {
+      openModal({
+        title: title,
+        text: text,
+        primaryText: buttonText || 'حسنًا',
+        onPrimary: closeModal
+      });
+    }
+
+    function openModal(config) {
+      state.lastFocusedElement = document.activeElement;
+      state.modalCanClose = config.canClose !== false;
+      elements.modalTitle.textContent = config.title || '';
+      elements.modalText.textContent = config.text || '';
+      elements.modalPrimaryButton.textContent = config.primaryText || 'حسنًا';
+      elements.modalSecondaryButton.textContent = config.secondaryText || '';
+      elements.modalSecondaryButton.classList.toggle('hidden', !config.secondaryText);
+      elements.modalPrimaryButton.onclick = config.onPrimary || closeModal;
+      elements.modalSecondaryButton.onclick = config.onSecondary || closeModal;
+      elements.modalOverlay.classList.remove('hidden');
+      setBackgroundInert(true);
+      window.setTimeout(function () {
+        (config.secondaryText ? elements.modalSecondaryButton : elements.modalPrimaryButton).focus();
+      }, 0);
+    }
+
+    function closeModal(restoreFocus) {
+      elements.modalOverlay.classList.add('hidden');
+      setBackgroundInert(false);
+      elements.modalPrimaryButton.onclick = null;
+      elements.modalSecondaryButton.onclick = null;
+      if (restoreFocus !== false && state.lastFocusedElement && typeof state.lastFocusedElement.focus === 'function') {
+        state.lastFocusedElement.focus();
+      }
+    }
+
+    function setBackgroundInert(isInert) {
+      [elements.siteHeader, elements.appMain, elements.siteFooter].forEach(function (element) {
+        if (!element) return;
+        if (isInert) {
+          element.setAttribute('inert', '');
+          element.setAttribute('aria-hidden', 'true');
+        } else {
+          element.removeAttribute('inert');
+          element.removeAttribute('aria-hidden');
+        }
+      });
+    }
+
+    function trapModalFocus(event) {
+      const focusableElements = Array.from(elements.modalBox.querySelectorAll(
+        'button:not([disabled]):not(.hidden), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(function (element) { return element.offsetParent !== null; });
+      if (!focusableElements.length) {
+        event.preventDefault();
+        elements.modalBox.focus();
+        return;
+      }
+
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    // ==================== Brand logo ====================
+    function initializeBrandText() {
+      const currentYear = new Date().getFullYear();
+      const yearText = currentYear > APP_CONFIG.copyrightStartYear
+        ? APP_CONFIG.copyrightStartYear + '–' + currentYear
+        : String(APP_CONFIG.copyrightStartYear);
+      elements.brandSiteName.textContent = APP_CONFIG.siteName;
+      elements.brandSubject.textContent = APP_CONFIG.subjectName;
+      elements.footerBrand.textContent = APP_CONFIG.siteName;
+      elements.footerOwner.textContent = APP_CONFIG.ownerName;
+      elements.footerSubject.textContent = 'مادة ' + APP_CONFIG.subjectName;
+      elements.footerYear.textContent = yearText;
+      document.title = APP_CONFIG.siteName + ' | ' + APP_CONFIG.subjectName;
+    }
+
+    function initializeLogo() {
+      if (APP_CONFIG.logoUrl) elements.brandLogo.setAttribute('src', APP_CONFIG.logoUrl);
+      const logoSource = elements.brandLogo.getAttribute('src');
+      if (!logoSource) return;
+      elements.siteFavicon.setAttribute('href', logoSource);
+      elements.brandLogo.addEventListener('load', function () {
+        elements.brandLogo.classList.remove('hidden');
+        elements.brandLogoFallback.classList.add('hidden');
+      });
+      elements.brandLogo.addEventListener('error', function () {
+        elements.brandLogo.classList.add('hidden');
+        elements.brandLogoFallback.classList.remove('hidden');
+      });
+      if (elements.brandLogo.complete && elements.brandLogo.naturalWidth > 0) {
+        elements.brandLogo.classList.remove('hidden');
+        elements.brandLogoFallback.classList.add('hidden');
+      }
+    }
+
+    // ==================== Font size ====================
+    function initializeFontPreference() {
+      let savedLevel = 'normal';
+      try {
+        savedLevel = window.localStorage.getItem('questionBankFontLevel') || 'normal';
+      } catch (error) {
+        savedLevel = 'normal';
+      }
+
+      if (['normal', 'large', 'xlarge'].indexOf(savedLevel) === -1) savedLevel = 'normal';
+      applyFontLevel(savedLevel);
+    }
+
+    function cycleFontSize() {
+      const levels = ['normal', 'large', 'xlarge'];
+      const currentIndex = levels.indexOf(state.fontLevel);
+      const nextLevel = levels[(currentIndex + 1) % levels.length];
+      applyFontLevel(nextLevel);
+
+      try {
+        window.localStorage.setItem('questionBankFontLevel', nextLevel);
+      } catch (error) {
+        // يبقى الخيار فعالًا للجلسة الحالية إذا منع المتصفح التخزين المحلي.
+      }
+    }
+
+    function applyFontLevel(level) {
+      const labels = {
+        normal: 'الخط: عادي',
+        large: 'الخط: كبير',
+        xlarge: 'الخط: كبير جدًا'
+      };
+
+      state.fontLevel = level;
+      document.body.classList.toggle('font-large', level === 'large');
+      document.body.classList.toggle('font-xlarge', level === 'xlarge');
+      elements.fontSizeButtonText.textContent = labels[level];
+      elements.fontSizeButton.setAttribute(
+        'aria-label',
+        labels[level] + '. اضغط للتبديل إلى الحجم التالي.'
+      );
+    }
+
+    // ==================== General utilities ====================
+    function getCurrentSemester() {
+      return state.courseStructure.find(function (semester) {
+        return semester.semester === state.selectedSemester;
+      });
+    }
+
+    function getSemesterLabel(number) {
+      if (Number(number) === 1) return 'الفصل الأول';
+      if (Number(number) === 2) return 'الفصل الثاني';
+      return 'الفصل ' + number;
+    }
+
+    function getUnitLabel(number) {
+      const names = {
+        1: 'الوحدة الأولى', 2: 'الوحدة الثانية', 3: 'الوحدة الثالثة', 4: 'الوحدة الرابعة',
+        5: 'الوحدة الخامسة', 6: 'الوحدة السادسة', 7: 'الوحدة السابعة', 8: 'الوحدة الثامنة',
+        9: 'الوحدة التاسعة', 10: 'الوحدة العاشرة'
+      };
+      return names[Number(number)] || 'الوحدة ' + number;
+    }
+
+    function getArabicLessonType(type) {
+      const labels = { reading: 'قراءة', grammar: 'قواعد', writing: 'كتابة' };
+      return labels[String(type || '').trim().toLowerCase()] || type;
+    }
+
+    function formatArabicCount(count, type) {
+      const forms = {
+        unit: ['لا وحدات', 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة'],
+        lesson: ['لا دروس', 'درس واحد', 'درسان', 'دروس', 'درسًا'],
+        part: ['لا أجزاء', 'جزء واحد', 'جزآن', 'أجزاء', 'جزءًا']
+      }[type];
+      if (count === 0) return forms[0];
+      if (count === 1) return forms[1];
+      if (count === 2) return forms[2];
+      if (count >= 3 && count <= 10) return count + ' ' + forms[3];
+      return count + ' ' + forms[4];
+    }
+
+    function getReviewStatusText(status) {
+      if (status === 'correct') return '✓ أحسنت! خطوة جديدة نحو القمة.';
+      if (status === 'wrong') return '✕ قريب! راجع هذه النقطة.';
+      return '— هذه خطوة يمكنك العودة إليها.';
+    }
+
+    function getAnswerText(options, answerKey, fallback) {
+      if (!answerKey || !options || !options[answerKey]) return fallback;
+      return getOptionLetter(answerKey) + ' — ' + options[answerKey];
+    }
+
+    function getOptionLetter(answerKey) {
+      const letters = { A: 'أ', B: 'ب', C: 'ج', D: 'د' };
+      return letters[String(answerKey || '').toUpperCase()] || answerKey;
+    }
+
+    function createElement(tagName, className, text) {
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function clearElement(element) {
+      while (element.firstChild) element.removeChild(element.firstChild);
+    }
+
+    function showOnlyState(name) {
+      elements.loadingState.classList.toggle('hidden', name !== 'loading');
+      elements.errorState.classList.toggle('hidden', name !== 'error');
+      elements.selectionScreen.classList.add('hidden');
+      elements.quizScreen.classList.add('hidden');
+      elements.resultScreen.classList.add('hidden');
+      elements.heroSection.classList.add('hidden');
+    }
+
+    function updateStepMarkers(activeStep) {
+      const stepNames = ['المحتوى', 'عدد الأسئلة', 'الاختبار', 'النتيجة'];
+      for (let step = 1; step <= 4; step += 1) {
+        const marker = elements['stepMarker' + step];
+        const number = marker.querySelector('span');
+        marker.classList.toggle('active', step === activeStep);
+        marker.classList.toggle('done', step < activeStep);
+        number.textContent = step < activeStep ? '✓' : String(step);
+        if (step === activeStep) marker.setAttribute('aria-current', 'step');
+        else marker.removeAttribute('aria-current');
+      }
+      elements.compactStepLabel.textContent = 'الخطوة ' + activeStep + ' من 4 — ' + stepNames[activeStep - 1];
+      elements.compactStepFill.style.width = (activeStep * 25) + '%';
+    }
+  </script>
 </body>
 </html>
