@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أسمو | قريبًا</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #F6F3EF;
+      color: #292329;
+      font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      direction: rtl;
+      padding: 20px;
+    }
+    .card {
+      text-align: center;
+      padding: 40px 30px;
+      max-width: 480px;
+    }
+    .logo-steps {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      direction: ltr;
+    }
+    .logo-steps span {
+      display: block;
+      width: 32px;
+      border-radius: 6px 6px 2px 2px;
+      background: #602048;
+    }
+    .logo-steps span:nth-child(1) { height: 32px; opacity: 0.35; }
+    .logo-steps span:nth-child(2) { height: 52px; opacity: 0.55; }
+    .logo-steps span:nth-child(3) { height: 72px; opacity: 0.80; }
+    .logo-steps span:nth-child(4) { height: 92px; background: #88C0A8; }
+    h1 {
+      color: #602048;
+      font-size: clamp(32px, 6vw, 44px);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .tagline {
+      color: #6F6870;
+      font-size: clamp(16px, 3vw, 20px);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .soon {
+      display: inline-block;
+      padding: 8px 20px;
+      background: #602048;
+      color: #fff;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-steps" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <h1>أسمو</h1>
+    <p class="tagline">لأن القمة تبدأ بخطوة.</p>
+    <span class="soon">قريبًا</span>
+  </div>
+</body>
+</html>
