@@ -389,6 +389,10 @@
     .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 
     .lesson-card { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+    .practice-card { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--border); border-bottom: 4px solid var(--mint); border-radius: 16px; background: #fff; color: inherit; text-decoration: none; }
+    .practice-card .lesson-type { align-self: flex-start; }
+    .practice-card .lesson-name { margin-bottom: 2px; }
+    .practice-card .button { display: grid; place-items: center; margin-top: 14px; }
     .lesson-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .lesson-type { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #F4E8F0; color: var(--primary); font-size: 13px; font-weight: 700; }
     .lesson-type.grammar { background: #EFF8F4; color: #3E765C; }
@@ -1566,7 +1570,8 @@
         label.appendChild(checkbox);
         const copy = createElement('span', 'selection-copy');
         copy.appendChild(createElement('span', 'selection-title', getUnitLabel(unit.unit)));
-        copy.appendChild(createElement('span', 'selection-subtitle', unit.lessons.map(function (lesson) { return lesson.lessonName; }).join(' • ')));
+        copy.appendChild(createElement('span', 'selection-subtitle', unit.lessons.map(function (lesson) { return lesson.lessonName; })
+          .concat(hasPoetryPractice(unit) ? ['موسيقا الشعر'] : []).join(' • ')));
         label.appendChild(copy);
         checkbox.addEventListener('change', function () {
           if (checkbox.checked) state.selectedUnits.add(unit.unit);
@@ -1610,9 +1615,25 @@
         unit.lessons.forEach(function (lesson) {
           grid.appendChild(buildLessonCard(unit.unit, lesson));
         });
+        if (hasPoetryPractice(unit)) grid.appendChild(buildPoetryCard());
         elements.lessonChoices.appendChild(unitBlock);
       });
       updateStartButton();
+    }
+
+    // «موسيقا الشعر» صفحة مستقلة (arood.html) تتبع الوحدة الخامسة للصف العاشر
+    function hasPoetryPractice(unit) {
+      return state.grade === 'G10' && Number(unit.unit) === 5;
+    }
+
+    function buildPoetryCard() {
+      const card = createElement('a', 'practice-card');
+      card.href = 'arood.html';
+      card.appendChild(createElement('div', 'lesson-type', 'تدريب تفاعلي'));
+      card.appendChild(createElement('div', 'lesson-name', 'موسيقا الشعر'));
+      card.appendChild(createElement('div', 'whole-option-note', 'الكتابة العروضية والتقطيع • 24 بيتًا'));
+      card.appendChild(createElement('span', 'button button-primary', 'ابدأ التدريب'));
+      return card;
     }
 
     function buildLessonCard(unitNumber, lesson) {
